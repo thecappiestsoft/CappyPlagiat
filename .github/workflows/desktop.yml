@@ -1,0 +1,87 @@
+# Automatyczne budowanie programu na Windows, macOS i Linux (folder desktop/).
+#  - nowy numer "version" w desktop/package.json na main   -> tag, paczki i opublikowane wydanie (bez dalszych kroków),
+#  - przycisk "Run workflow" w zakładce Actions            -> paczki do pobrania jako artefakty,
+#  - pull request zmieniający desktop/ lub ten plik        -> sprawdzenie, czy budowanie działa.
+name: Budowanie aplikacji
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/package.json']
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.event_name }}-${{ github.ref }}
+jobs:
+  wersja:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.wersja.outputs.tag }}
+      nowa: ${{ steps.wersja.outputs.nowa }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Czy ten numer wersji ma już opublikowane wydanie?
+        id: wersja
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -r .version desktop/package.json)"
+          wydane=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft | not) | .tag_name')
+          if grep -qxF "$tag" <<<"$wydane"; then nowa=false; else nowa=true; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "nowa=$nowa" >> "$GITHUB_OUTPUT"
+          echo "$tag, nowa wersja: $nowa" >> "$GITHUB_STEP_SUMMARY"
+  build:
+    needs: wersja
+    if: github.event_name != 'push' || needs.wersja.outputs.nowa == 'true'
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows }
+          - { os: macos-latest, name: macos }
+          - { os: ubuntu-latest, name: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+        working-directory: desktop
+      - run: npm run dist
+        working-directory: desktop
+      - name: Test gotowej aplikacji
+        run: npm test
+        working-directory: desktop
+      - uses: actions/upload-artifact@v7
+        with:
+          name: paczki-${{ matrix.name }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.dmg
+            desktop/release/*.AppImage
+            desktop/release/*.deb
+  release:
+    if: github.event_name == 'push'
+    needs: [wersja, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.wersja.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: paczki, merge-multiple: true }
+      - name: Wydanie (publikowane dopiero z kompletem paczek)
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --draft --generate-notes --title "${GITHUB_REPOSITORY#*/} $TAG"
+          find paczki -type f -print0 | xargs -0 gh release upload "$TAG" --clobber
+          gh release edit "$TAG" --draft=false --latest
