@@ -3,7 +3,7 @@
   "productName": "CappyPlagiat",
   "version": "1.0.0",
   "private": true,
-  "description": "Porównywanie prac uczniów: dokumenty, kod i całe projekty. Wspólne fragmenty obok siebie. Offline, bez konta.",
+  "description": "Porównywanie prac uczniów: dokumenty, kod i całe projekty. Wspólne fragmenty obok siebie. Prace nie opuszczają komputera.",
   "main": "main.js",
   "author": "CappySoft.pl <thecappiestsoft@users.noreply.github.com>",
   "homepage": "https://www.cappysoft.pl",

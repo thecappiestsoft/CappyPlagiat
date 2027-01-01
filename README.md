@@ -13,7 +13,7 @@ Otwórz `index.html` w przeglądarce. Nie trzeba niczego instalować ani zakład
 - **Kod:** ponad 30 języków i projekty, np. Android, WPF, Windows Forms, Unity, Godot, strony WWW. Zmiana nazw zmiennych i układu kodu nie ukrywa podobieństwa.
 - **Dowody:** te same komentarze, napisy, rzadkie nazwy, identyczne pliki i obrazy, autor pliku.
 - **Odejmuje wspólny materiał:** szablon zadania i to, co ma większość klasy.
-- **Ocena i notatka** nauczyciela przy każdej parze, raport PDF, HTML, CSV i JSON.
+- **Ocena i notatka** nauczyciela przy każdej parze, raport PDF, HTML, CSV i JSON, na życzenie z kodami zamiast nazwisk.
 - **Kopia zapasowa** w jednym pliku `.cappyworkspace`, na życzenie z hasłem.
 
 ## Czego nie robi
@@ -27,7 +27,7 @@ Jak powstaje wynik i gdzie się myli: [METODA.md](METODA.md). Dostępność: [DO
 
 ## Dane
 
-Nie ma serwera ani konta. Domyślnie prace są tylko w otwartej aplikacji i znikają po jej zamknięciu. Możesz zapisać je do pliku albo na ekranie „Dane” włączyć zapamiętywanie na tym komputerze (w folderze przeglądarki).
+Nie ma serwera ani konta. Domyślnie prace są tylko w otwartej aplikacji i znikają po jej zamknięciu. Możesz zapisać je do pliku albo na ekranie „Dane” włączyć zapamiętywanie na tym komputerze (w folderze przeglądarki). Szczegóły dla dyrektora lub inspektora danych: [Prywatność](https://app.cappysoft.pl/CappyPlagiat/#prywatnosc).
 
 ## Testy
 

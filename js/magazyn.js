@@ -23,6 +23,8 @@ M.przelacz = async na => {
   if (na) { const P = pam; try { await dysk(); pam = null; for (const [s, X] of P) if (s !== 'Files' && X.size) await M.zapisz(s, ...X.values()); for (const x of P.get('Files').values()) await M.plikZapisz(x.id, x.b); } catch (e) { await wyczysc().catch(() => { }); pam = P; throw e; } M.pamieta = true; M.niezapisane = false; wybor('1'); return; }
   const P = pusta(); for (const s of Object.keys(ST)) for (const x of await M.lista(s)) P.get(s).set(x.id, x); for (const id of P.get('ProjectVersions').keys()) { const b = await M.plikDaj(id); if (b) P.get('Files').set(id, { id, b: new Blob([await b.arrayBuffer()]) }); } await wyczysc(); pam = P; M.pamieta = false; M.niezapisane = P.get('Projects').size > 0; wybor('0');
 };
+/* wszystko, co aplikacja zapisała w przeglądarce: prace i ustawienia */
+M.skasuj = async () => { if (pam) { await dysk().catch(() => { }); } await wyczysc(); pam = pusta(); M.pamieta = false; M.niezapisane = false; try { for (const k of Object.keys(localStorage)) if (/^cappyplagiat[-.]/.test(k)) localStorage.removeItem(k); } catch { /* brak dostępu */ } };
 M.id = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36).padStart(2, '0')).join('');
 M.daj = async (s, id) => pam ? structuredClone(pam.get(s).get(id)) : ob(db.transaction(s).objectStore(s).get(id));
 M.lista = async (s, ind, v) => { if (pam) return [...pam.get(s).values()].filter(x => !ind || x[ind] === v).map(x => structuredClone(x)); const o = db.transaction(s).objectStore(s); return ob(ind ? o.index(ind).getAll(v) : o.getAll()); };
