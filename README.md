@@ -27,7 +27,7 @@ Jak powstaje wynik i gdzie się myli: [METODA.md](METODA.md). Dostępność: [DO
 
 ## Dane
 
-Prace i wyniki zostają w pamięci przeglądarki na tym komputerze. Znikną, jeśli wyczyścisz jej dane, dlatego rób kopie (ekran „Dane”).
+Nie ma serwera ani konta. Domyślnie prace są tylko w otwartej aplikacji i znikają po jej zamknięciu. Możesz zapisać je do pliku albo na ekranie „Dane” włączyć zapamiętywanie na tym komputerze (w folderze przeglądarki).
 
 ## Testy
 
