@@ -1,5 +1,7 @@
 # CappyPlagiat – wspólne fragmenty w pracach uczniów
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPlagiat na CappySoft.pl](https://cappysoft.pl/2027/01/01/cappyplagiat/)
+
 **Aplikacja: https://app.cappysoft.pl/CappyPlagiat/**
 
 Narzędzie dla nauczyciela. Dodajesz prace całej klasy, a program znajduje wspólne fragmenty i pokazuje je obok siebie. Działa na dokumentach, kodzie i całych projektach w ZIP.
